@@ -120,7 +120,7 @@ In Supabase Dashboard → **Project Settings → Edge Functions → Add new secr
 | `QUICKBOOKS_CLIENT_ID` | From developer.intuit.com → your app → Keys & OAuth |
 | `QUICKBOOKS_CLIENT_SECRET` | From developer.intuit.com → your app → Keys & OAuth |
 | `QUICKBOOKS_REDIRECT_URI` | `https://qofwwztuykerlcxfuutv.supabase.co/functions/v1/quickbooks-callback` |
-| `APP_URL` | Your Vercel deployment URL (e.g. `https://renovo-co-archive.vercel.app`) |
+| `APP_URL` | Your Vercel deployment URL (e.g. `https://renovo-co.vercel.app`) |
 | `CRON_SECRET` | Generate with `openssl rand -hex 32` — used to authenticate the daily pg_cron call (see Step 8) |
 
 `SUPABASE_URL` is automatically available in edge functions. `SUPABASE_ANON_KEY` must be set manually as a secret — it is used by quickbooks-sync, quickbooks-payment-check, quickbooks-oauth, and invite-user to verify user sessions.
@@ -133,7 +133,7 @@ In Supabase Dashboard → **Project Settings → Edge Functions → Add new secr
 3. Select the `Renovo-co-archive` repository
 4. **No build settings needed** — Vercel detects the static site automatically (no `npm install`, no build command)
 5. **No environment variables needed in Vercel** — Supabase credentials are embedded in `index.html`
-6. Click Deploy — note the deployed URL (e.g. `https://renovo-co-archive.vercel.app`)
+6. Click Deploy — note the deployed URL (e.g. `https://renovo-co.vercel.app`)
 
 **Option B: Vercel CLI**
 ```bash
@@ -147,11 +147,11 @@ The `vercel.json` handles SPA routing so all paths serve `index.html`.
 
 **5a — Update `APP_URL` edge function secret** (required for QuickBooks OAuth callback):
 - Supabase Dashboard → Project Settings → Edge Functions → Secrets
-- Update `APP_URL` to your Vercel URL (e.g. `https://renovo-co-archive.vercel.app`)
+- Update `APP_URL` to your Vercel URL (e.g. `https://renovo-co.vercel.app`)
 
 **5b — Update Supabase Auth URL Configuration** (required for password reset emails):
 - Supabase Dashboard → Authentication → URL Configuration
-- Set **Site URL** to your Vercel URL (e.g. `https://renovo-co-archive.vercel.app`)
+- Set **Site URL** to your Vercel URL (e.g. `https://renovo-co.vercel.app`)
 - Add the same URL to **Redirect URLs**
 - Click Save
 
@@ -424,7 +424,7 @@ Before going live, verify:
 | Supabase URL | `https://qofwwztuykerlcxfuutv.supabase.co` |
 | Booking Webhook | `POST https://qofwwztuykerlcxfuutv.supabase.co/functions/v1/booking-webhook` |
 | GitHub Repo | `https://github.com/CGabbert59/Renovo-co-archive` |
-| Live App | `https://renovo-co-archive.vercel.app` |
+| Live App | `https://renovo-co.vercel.app` |
 | Vercel Deploy | Import repo at vercel.com → no build settings needed |
 
 ### All Required Environment Variables
